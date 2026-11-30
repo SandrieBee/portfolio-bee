@@ -6,22 +6,22 @@
   /* LIGHT (default). Values are RGB channels. */
   :root {
     color-scheme: light;
-    --color-canvas: 250 250 251;
-    --color-surface: 241 242 244;
+    --color-canvas: 251 249 245;
+    --color-surface: 243 240 233;
     --color-card: 255 255 255;
-    --color-line: 222 224 228;
-    --color-ink: 35 38 43;
-    --color-muted: 100 106 114;
-    --color-scrim: 35 38 43;
+    --color-line: 225 221 212;
+    --color-ink: 33 36 42;
+    --color-muted: 102 106 114;
+    --color-scrim: 33 36 42;
     --color-accent: 63 108 148;
-    --color-accent-soft: 183 208 230;
+    --color-accent-soft: 214 225 237;
     --color-accent-dark: 50 87 117;
     --color-on-accent: 255 255 255;
     --color-success-soft: 236 253 245;
     --color-success-ink: 6 95 70;
     --color-danger-soft: 254 242 242;
     --color-danger-ink: 185 28 28;
-    --shadow-color: 35 38 43;
+    --shadow-color: 33 36 42;
   }
 
   /* NIGHT */
@@ -71,14 +71,18 @@
   }
 
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-body text-ink antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-heading text-ink;
+    @apply font-heading font-medium tracking-tight text-ink;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-ink;
   }
 }
 

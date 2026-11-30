@@ -1,30 +1,39 @@
 import { useState } from "react";
 import FilterPills from "../ui/FilterPills";
-import Reveal from "../ui/Reveal";
-import SectionHeading from "../ui/SectionHeading";
+import Section from "../ui/Section";
 import SectionStatus from "../ui/SectionStatus";
-import ProjectCard from "./ProjectCard";
+import ProjectRow from "./ProjectRow";
 import { PROJECT_FILTERS } from "../../constants/projects";
 import { useProjects } from "../../hooks/useProjects";
 
+// Shown first and open on load.
+const FEATURED_SLUG = "gifting-co-website";
+
 export default function ProjectGallery() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [openSlug, setOpenSlug] = useState(FEATURED_SLUG);
   const { data: projects, loading, error, retry } = useProjects();
 
-  const visibleProjects = !projects
-    ? []
-    : activeFilter === "all"
-      ? projects
-      : projects.filter((project) => project.categories.includes(activeFilter));
+  // Featured project first; the sort is stable, so the rest keep their order.
+  const ordered = projects
+    ? [...projects].sort(
+        (a, b) => (b.slug === FEATURED_SLUG) - (a.slug === FEATURED_SLUG),
+      )
+    : [];
+
+  const visibleProjects =
+    activeFilter === "all"
+      ? ordered
+      : ordered.filter((project) => project.categories.includes(activeFilter));
+
+  const toggle = (slug) => setOpenSlug((current) => (current === slug ? null : slug));
 
   return (
-    <section id="projects" className="section">
-      <SectionHeading
-        eyebrow="Selected work"
-        title="Projects"
-        description="Personal and academic projects. Use the filters to browse by category."
-      />
-
+    <Section
+      id="projects"
+      title="Projects"
+      description="Personal and academic projects. Select a project to see its details."
+    >
       {loading && (
         <SectionStatus status="loading" message="Loading projects..." />
       )}
@@ -43,14 +52,12 @@ export default function ProjectGallery() {
 
       {projects && projects.length > 0 && (
         <>
-          <Reveal className="mt-6">
-            <FilterPills
-              label="Filter projects by category"
-              filters={PROJECT_FILTERS}
-              active={activeFilter}
-              onChange={setActiveFilter}
-            />
-          </Reveal>
+          <FilterPills
+            label="Filter projects by category"
+            filters={PROJECT_FILTERS}
+            active={activeFilter}
+            onChange={setActiveFilter}
+          />
 
           <p className="sr-only" aria-live="polite">
             Showing {visibleProjects.length} project
@@ -58,23 +65,26 @@ export default function ProjectGallery() {
           </p>
 
           {visibleProjects.length > 0 ? (
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 border-b border-line">
               {visibleProjects.map((project) => (
-                <li key={project.slug}>
-                  <ProjectCard project={project} />
-                </li>
+                <ProjectRow
+                  key={project.slug}
+                  project={project}
+                  open={openSlug === project.slug}
+                  onToggle={() => toggle(project.slug)}
+                />
               ))}
             </ul>
           ) : (
-            <div className="mt-6 rounded-card border border-dashed border-line bg-surface p-8 text-center">
+            <div className="mt-6 rounded-ui border border-dashed border-line bg-surface p-8 text-center">
               <p className="font-medium">No projects in this category yet.</p>
-              <p className="mt-1 text-sm text-muted">
+              <p className="mt-1 text-small text-muted">
                 Try another filter, or check back soon.
               </p>
             </div>
           )}
         </>
       )}
-    </section>
+    </Section>
   );
 }

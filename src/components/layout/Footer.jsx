@@ -1,17 +1,16 @@
 import { SITE } from "../../constants/site";
 
-const linkClass = "text-muted transition-colors hover:text-accent hover:underline";
+const linkClass =
+  "rounded-ui text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted">
-          &copy; {year} {SITE.name}. All rights reserved.
+    <footer className="border-t border-line">
+      <div className="container-page flex flex-col gap-3 py-6 text-small sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-muted">
+          Designed &amp; developed by {SITE.name} &copy; 2026
         </p>
-        <ul className="flex gap-5 text-sm">
+        <ul className="flex gap-5">
           <li>
             <a
               href={SITE.github}
@@ -20,6 +19,7 @@ export default function Footer() {
               className={linkClass}
             >
               GitHub
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
@@ -30,6 +30,7 @@ export default function Footer() {
               className={linkClass}
             >
               LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li>

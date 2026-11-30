@@ -1,4 +1,4 @@
-import "@fontsource-variable/outfit";
+import "@fontsource-variable/newsreader";
 import "@fontsource-variable/dm-sans";
 
 import { StrictMode } from "react";

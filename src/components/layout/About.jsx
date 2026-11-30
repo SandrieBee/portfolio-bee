@@ -1,19 +1,16 @@
 import Button from "../ui/Button";
-import Card from "../ui/Card";
-import Badge from "../ui/Badge";
-import Reveal from "../ui/Reveal";
-import SectionHeading from "../ui/SectionHeading";
+import Section from "../ui/Section";
 import { ABOUT } from "../../constants/about";
 import { SITE } from "../../constants/site";
 
-function InfoCard({ title, children }) {
+function Group({ label, children }) {
   return (
-    <Reveal>
-      <Card>
-        <h3 className="text-lg font-semibold">{title}</h3>
-        <div className="mt-3 space-y-3">{children}</div>
-      </Card>
-    </Reveal>
+    <div className="border-t border-line pt-4 first:border-t-0 first:pt-0">
+      <h3 className="font-sans text-label font-medium uppercase tracking-wider text-muted">
+        {label}
+      </h3>
+      <div className="mt-3 space-y-4">{children}</div>
+    </div>
   );
 }
 
@@ -21,13 +18,11 @@ export default function About() {
   const { paragraphs, education, internships, focusAreas } = ABOUT;
 
   return (
-    <section id="about" className="section">
-      <SectionHeading eyebrow="Introduction" title="About me" />
-
-      <div className="mt-8 grid gap-8 lg:grid-cols-5">
-        <Reveal className="max-w-3xl space-y-4 lg:col-span-3">
+    <Section id="about" title="About">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+        <div className="space-y-4">
           {paragraphs.map((text) => (
-            <p key={text} className="text-lg text-muted">
+            <p key={text} className="max-w-prose text-body text-muted">
               {text}
             </p>
           ))}
@@ -36,50 +31,50 @@ export default function About() {
               Download resume
             </Button>
           </div>
-        </Reveal>
+        </div>
 
-        <div className="space-y-4 lg:col-span-2">
+        <div className="space-y-6">
           {education.length > 0 && (
-            <InfoCard title="Education">
+            <Group label="Education">
               {education.map((item) => (
                 <div key={item.school}>
-                  <p className="font-medium">{item.school}</p>
-                  <p className="text-sm text-muted">{item.detail}</p>
-                  <p className="text-sm text-muted">{item.period}</p>
+                  <p className="font-medium text-ink">{item.school}</p>
+                  <p className="text-small text-muted">{item.detail}</p>
+                  <p className="text-small text-muted">{item.period}</p>
                 </div>
               ))}
-            </InfoCard>
+            </Group>
           )}
 
           {internships.length > 0 && (
-            <InfoCard title="Internship">
+            <Group label="Internship">
               {internships.map((item) => (
                 <div key={`${item.organization}-${item.role}`}>
-                  <p className="font-medium">{item.role}</p>
-                  <p className="text-sm text-muted">
+                  <p className="font-medium text-ink">{item.role}</p>
+                  <p className="text-small text-muted">
                     {item.organization} | {item.period}
                   </p>
                   {item.description && (
-                    <p className="mt-1 text-sm text-muted">{item.description}</p>
+                    <p className="mt-1 text-small text-muted">
+                      {item.description}
+                    </p>
                   )}
                 </div>
               ))}
-            </InfoCard>
+            </Group>
           )}
 
           {focusAreas.length > 0 && (
-            <InfoCard title="Areas of focus">
-              <ul className="flex flex-wrap gap-2">
+            <Group label="Areas of focus">
+              <ul className="space-y-1 text-body text-ink">
                 {focusAreas.map((area) => (
-                  <li key={area}>
-                    <Badge variant="accent">{area}</Badge>
-                  </li>
+                  <li key={area}>{area}</li>
                 ))}
               </ul>
-            </InfoCard>
+            </Group>
           )}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

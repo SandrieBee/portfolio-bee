@@ -1,7 +1,6 @@
 import { Link } from "react-router";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Button from "../ui/Button";
-import Badge from "../ui/Badge";
 import { SITE } from "../../constants/site";
 
 const INTERESTS = [
@@ -10,56 +9,64 @@ const INTERESTS = [
   "Artificial Intelligence",
 ];
 
+// Uses the photo address from site.js, or the file in /public as a fallback.
+const PHOTO_URL = SITE.photoUrl ?? "/profile.png";
+
 const textContainer = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
 };
 
 const textItem = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="home"
-      className="container-page grid items-center gap-10 overflow-x-clip py-8 md:grid-cols-2 md:gap-8 lg:gap-12 lg:py-8"
+      className="container-page grid items-center gap-8 py-8 lg:grid-cols-12 lg:gap-12 lg:py-12"
     >
-      <motion.div variants={textContainer} initial="hidden" animate="show">
-        <motion.p variants={textItem} className="text-sm font-medium text-accent">
+      <motion.div
+        variants={textContainer}
+        initial="hidden"
+        animate="show"
+        className="lg:col-span-7"
+      >
+        <motion.p variants={textItem} className="text-small text-muted">
           {SITE.title}
         </motion.p>
 
-        <motion.h1
-          variants={textItem}
-          className="mt-3 text-[clamp(2rem,8.5vw,3rem)] font-semibold leading-tight"
-        >
+        <motion.h1 variants={textItem} className="mt-3 text-display">
           {SITE.name}
         </motion.h1>
 
         <motion.p
           variants={textItem}
-          className="mt-4 max-w-2xl text-base text-muted sm:text-lg"
+          className="mt-5 max-w-xl text-body text-muted sm:text-lg"
         >
           {SITE.intro}
         </motion.p>
 
         <motion.ul
           variants={textItem}
-          className="mt-5 flex flex-wrap gap-2"
           aria-label="Areas of interest"
+          className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-small text-muted"
         >
-          {INTERESTS.map((interest) => (
-            <li key={interest}>
-              <Badge variant="accent">{interest}</Badge>
+          {INTERESTS.map((interest, index) => (
+            <li key={interest} className="flex items-center gap-3">
+              {index > 0 && (
+                <span aria-hidden="true" className="text-muted/60">
+                  /
+                </span>
+              )}
+              {interest}
             </li>
           ))}
         </motion.ul>
 
-        <motion.div variants={textItem} className="mt-6 flex flex-wrap gap-3">
+        <motion.div variants={textItem} className="mt-8 flex flex-wrap gap-3">
           <Button
             as={Link}
             to="/#projects"
@@ -83,52 +90,20 @@ export default function Hero() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className="relative mx-auto w-[min(62vw,15rem)] md:ml-auto md:mr-0 md:w-full md:max-w-sm lg:max-w-md"
+        className="w-full max-w-xs sm:max-w-sm lg:col-span-5 lg:justify-self-end xl:max-w-md"
       >
-        {/* Decorative frame behind the photo */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="absolute inset-0 -translate-x-2 translate-y-2 rounded-3xl border border-line bg-surface/60 bg-[radial-gradient(rgb(var(--color-line))_1.5px,transparent_1.5px)] [background-size:16px_16px] md:-translate-x-3 md:translate-y-3 lg:-translate-x-4 lg:translate-y-4 lg:rounded-[2rem] lg:[background-size:22px_22px]"
+        <img
+          src={PHOTO_URL}
+          alt={`Portrait of ${SITE.name}`}
+          width="800"
+          height="1000"
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[4/5] w-full rounded-ui border border-line bg-surface object-cover object-top"
         />
-
-        {/* Accent ring: pops in, then floats gently */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.4 }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-            ...(reduceMotion ? {} : { y: [0, -6, 0] }),
-          }}
-          transition={{
-            opacity: { delay: 0.6 },
-            scale: { delay: 0.6, type: "spring", stiffness: 200, damping: 14 },
-            y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.2 },
-          }}
-          className="absolute -right-2 -top-2 h-10 w-10 rounded-full border-2 border-accent/30 md:h-12 md:w-12 lg:-right-3 lg:-top-3 lg:h-16 lg:w-16"
-        />
-
-        <motion.div
-          whileHover={reduceMotion ? undefined : { y: -4 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="relative"
-        >
-          <img
-            src={SITE.photoUrl}
-            alt={`Portrait of ${SITE.name}`}
-            width="1000"
-            height="1000"
-            fetchPriority="high"
-            decoding="async"
-            className="aspect-square w-full rounded-3xl border border-line bg-surface object-cover object-top shadow-lift lg:rounded-[2rem]"
-          />
-        </motion.div>
       </motion.div>
     </section>
   );
