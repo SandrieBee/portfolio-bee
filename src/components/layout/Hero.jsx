@@ -93,7 +93,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className="w-full max-w-xs sm:max-w-sm lg:col-span-5 lg:justify-self-end xl:max-w-md"
+        className="w-full sm:max-w-sm lg:col-span-5 lg:justify-self-end xl:max-w-md"
       >
         <img
           src={PHOTO_URL}

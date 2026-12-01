@@ -33,14 +33,10 @@ export default function CertificateRow({ certificate, onOpen }) {
           <span className="block text-small text-muted">{issuer}</span>
         </span>
 
-        <span className="text-small text-muted">
-          {CERTIFICATE_CATEGORY_LABELS[category]}
-        </span>
-        <span className="text-small text-muted">
-          {certificateDate(certificate)}
-        </span>
-        <span className="text-small text-muted">
-          {hours ? `${hours} hours` : ""}
+        <span className="flex flex-wrap gap-x-3 text-small text-muted md:contents">
+          <span>{CERTIFICATE_CATEGORY_LABELS[category]}</span>
+          <span>{certificateDate(certificate)}</span>
+          <span>{hours ? `${hours} hours` : ""}</span>
         </span>
 
         <HugeiconsIcon
