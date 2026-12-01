@@ -19,14 +19,18 @@ function ContactLink({ label, value, href, external = false }) {
     <a
       href={href}
       {...externalProps}
-      className="group flex items-center gap-4 border-t border-line py-3.5 transition-colors hover:bg-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex items-start gap-3 border-t border-line py-3.5 transition-colors hover:bg-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:items-center sm:gap-4"
     >
-      <span className="w-20 shrink-0 text-small text-muted">{label}</span>
-      <span className="min-w-0 flex-1 truncate text-body text-ink">{value}</span>
+      <span className="w-16 shrink-0 pt-0.5 text-small text-muted sm:w-20 sm:pt-0">
+        {label}
+      </span>
+      <span className="min-w-0 flex-1 text-body text-ink [overflow-wrap:anywhere]">
+        {value}
+      </span>
       <HugeiconsIcon
         icon={ArrowUpRight01Icon}
         size={18}
-        className="shrink-0 text-muted transition-colors group-hover:text-accent"
+        className="mt-1 shrink-0 text-muted transition-colors group-hover:text-accent sm:mt-0"
       />
       {external && <span className="sr-only">(opens in a new tab)</span>}
     </a>
@@ -65,8 +69,8 @@ export default function Contact() {
 
   return (
     <Section id="contact" title="Contact">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
-        <div>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
+        <div className="min-w-0">
           <p className="max-w-md font-heading text-title">
             Have a question or an opportunity in mind? Send me a message.
           </p>
@@ -102,9 +106,9 @@ export default function Contact() {
           onSubmit={handleSubmit(onSubmit)}
           noValidate
           aria-label="Send a message"
-          className="space-y-4"
+          className="min-w-0 space-y-4"
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormField
               id="contact-name"
               label="Name"

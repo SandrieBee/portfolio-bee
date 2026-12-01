@@ -19,8 +19,8 @@ export default function Section({
         className,
       )}
     >
-      <div className="container-page grid gap-6 py-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
-        <header className="lg:sticky lg:top-24 lg:self-start">
+      <div className="container-page grid grid-cols-1 gap-6 py-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
+        <header className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <h2 id={`${id}-title`} className="text-title">
             {title}
           </h2>

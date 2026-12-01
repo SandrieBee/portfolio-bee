@@ -11,7 +11,7 @@ export default function FormField({
   const Control = multiline ? "textarea" : "input";
 
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id} className="block text-small font-medium">
         {label}
       </label>
@@ -20,7 +20,7 @@ export default function FormField({
         aria-invalid={error ? "true" : "false"}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          "mt-1.5 w-full rounded-ui border bg-card px-4 py-2.5 text-body text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
+          "mt-1.5 block w-full min-w-0 rounded-ui border bg-card px-4 py-2.5 text-body text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
           error
             ? "border-danger-ink"
             : "border-line hover:border-muted/60 focus-visible:border-accent",
