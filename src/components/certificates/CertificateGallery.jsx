@@ -1,9 +1,8 @@
 import { useState } from "react";
 import FilterPills from "../ui/FilterPills";
-import Reveal from "../ui/Reveal";
-import SectionHeading from "../ui/SectionHeading";
+import Section from "../ui/Section";
 import SectionStatus from "../ui/SectionStatus";
-import CertificateCard from "./CertificateCard";
+import CertificateRow from "./CertificateRow";
 import CertificateModal from "./CertificateModal";
 import { CERTIFICATE_FILTERS } from "../../constants/certificates";
 import { useCertificates } from "../../hooks/useCertificates";
@@ -20,13 +19,11 @@ export default function CertificateGallery() {
       : certificates.filter((cert) => cert.category === activeFilter);
 
   return (
-    <section id="certificates" className="section">
-      <SectionHeading
-        eyebrow="Learning"
-        title="Certificates and achievements"
-        description="Courses, simulations, and training I have completed."
-      />
-
+    <Section
+      id="certificates"
+      title="Certificates"
+      description="Courses, simulations, and training I have completed."
+    >
       {loading && (
         <SectionStatus status="loading" message="Loading certificates..." />
       )}
@@ -45,34 +42,31 @@ export default function CertificateGallery() {
 
       {certificates && certificates.length > 0 && (
         <>
-          <Reveal className="mt-6">
-            <FilterPills
-              label="Filter certificates by category"
-              filters={CERTIFICATE_FILTERS}
-              active={activeFilter}
-              onChange={setActiveFilter}
-            />
-          </Reveal>
+          <FilterPills
+            label="Filter certificates by category"
+            filters={CERTIFICATE_FILTERS}
+            active={activeFilter}
+            onChange={setActiveFilter}
+          />
 
           <p className="sr-only" aria-live="polite">
             Showing {visible.length} certificate{visible.length === 1 ? "" : "s"}
           </p>
 
           {visible.length > 0 ? (
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="mt-6 border-b border-line">
               {visible.map((certificate) => (
-                <li key={certificate.id}>
-                  <CertificateCard
-                    certificate={certificate}
-                    onOpen={setSelected}
-                  />
-                </li>
+                <CertificateRow
+                  key={certificate.id}
+                  certificate={certificate}
+                  onOpen={setSelected}
+                />
               ))}
             </ul>
           ) : (
-            <div className="mt-6 rounded-card border border-dashed border-line bg-surface p-8 text-center">
+            <div className="mt-6 rounded-ui border border-dashed border-line bg-surface p-8 text-center">
               <p className="font-medium">No certificates in this category yet.</p>
-              <p className="mt-1 text-sm text-muted">
+              <p className="mt-1 text-small text-muted">
                 Try another filter, or check back soon.
               </p>
             </div>
@@ -84,6 +78,6 @@ export default function CertificateGallery() {
         certificate={selected}
         onClose={() => setSelected(null)}
       />
-    </section>
+    </Section>
   );
 }
